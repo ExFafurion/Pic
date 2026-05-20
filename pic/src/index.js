@@ -1,15 +1,17 @@
 import './styles.css';
 import goblinImage from './img/goblin.png';
+const BOARD_SIZE = 4;
+const MOVE_INTERVAL_MS = 1000;
 
 class Game {
-    constructor(boardSize = 4) {
+    constructor(boardSize = BOARD_SIZE) {
         this.boardSize = boardSize;
         this.board = document.getElementById('gameBoard');
         this.cells = [];
         this.goblin = null;
         this.currentPosition = null;
         this.intervalId = null;
-        this.moveInterval = 1000;
+        this.moveInterval = MOVE_INTERVAL_MS;
     }
 
     init() {
@@ -36,7 +38,7 @@ class Game {
         img.alt = 'Гном';
         this.goblin = img;
         const randomIndex = Math.floor(Math.random() * this.cells.length);
-        this.cells[randomIndex].appendChild(this.goblin);
+        this.cells[randomIndex].append(this.goblin);
         this.currentPosition = randomIndex;
     }
 
@@ -46,7 +48,7 @@ class Game {
             newIndex = Math.floor(Math.random() * this.cells.length);
         } while (newIndex === this.currentPosition);
 
-        this.cells[newIndex].appendChild(this.goblin);
+        this.cells[newIndex].append(this.goblin);
         this.currentPosition = newIndex;
     }
 
